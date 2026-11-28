@@ -60,8 +60,10 @@ public final class LivingBuddyModel extends EntityModel<LivingEntityRenderState>
         if (walkAmount < 0.05F) {
             head.yaw += idle * 0.08F;
             head.pitch += MathHelper.cos(state.age * 0.06F) * 0.035F;
-            body.pivotY = MathHelper.sin(state.age * 0.10F) * 0.12F;
-        } else {
+                    body.originY = MathHelper.sin(state.age * 0.10F) * 0.12F;
+
+              body.originY = 0.0F;
+
             body.pivotY = 0.0F;
         }
 
