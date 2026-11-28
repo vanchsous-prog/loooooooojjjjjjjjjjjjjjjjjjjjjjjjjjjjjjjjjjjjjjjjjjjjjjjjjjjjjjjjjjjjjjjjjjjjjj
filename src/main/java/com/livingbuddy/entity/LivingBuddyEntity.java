@@ -53,7 +53,8 @@ public final class LivingBuddyEntity extends PathAwareEntity {
 
     @Override
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
-        if (this.getWorld().isClient) {
+                if (this.getEntityWorld().isClient()) {
+
             return this.ownerUuid == null || this.ownerUuid.equals(player.getUuid())
                     ? ActionResult.SUCCESS : ActionResult.PASS;
         }
@@ -72,21 +73,23 @@ public final class LivingBuddyEntity extends PathAwareEntity {
         return ActionResult.PASS;
     }
 
-    @Override
-    protected void writeCustomData(net.minecraft.nbt.NbtCompound nbt) {
-        super.writeCustomData(nbt);
-        if (ownerUuid != null) nbt.putUuid("BuddyOwner", ownerUuid);
+     @Override
+    protected void writeCustomData(net.minecraft.storage.WriteView view) {
+        super.writeCustomData(view);
+        if (ownerUuid != null) {
+            view.put("BuddyOwner", net.minecraft.util.Uuids.CODEC, ownerUuid);
+        }
     }
 
     @Override
-    protected void readCustomData(net.minecraft.nbt.NbtCompound nbt) {
-        super.readCustomData(nbt);
-        ownerUuid = nbt.containsUuid("BuddyOwner") ? nbt.getUuid("BuddyOwner") : null;
+    protected void readCustomData(net.minecraft.storage.ReadView view) {
+        super.readCustomData(view);
+        ownerUuid = view.read("BuddyOwner", net.minecraft.util.Uuids.CODEC).orElse(null);
     }
 
     private PlayerEntity findOwner() {
         if (ownerUuid == null) return null;
-        return this.getWorld().getPlayerByUuid(ownerUuid);
+                return this.getEntityWorld().getPlayerByUuid(ownerUuid);
     }
 
     @Override
@@ -121,9 +124,9 @@ public final class LivingBuddyEntity extends PathAwareEntity {
 
         @Override
         public boolean canStart() {
-            if (buddy.getWorld().isClient) return false;
+                           if (buddy.getEntityWorld().isClient()) return false;
             PlayerEntity player = buddy.ownerUuid == null
-                    ? buddy.getWorld().getClosestPlayer(buddy, stopDistance)
+                                    ? buddy.getEntityWorld().getClosestPlayer(buddy, stopDistance)
                     : buddy.findOwner();
             if (player == null || !player.isAlive() || player.isSpectator()
                     || buddy.squaredDistanceTo(player) < startDistance * startDistance) {
