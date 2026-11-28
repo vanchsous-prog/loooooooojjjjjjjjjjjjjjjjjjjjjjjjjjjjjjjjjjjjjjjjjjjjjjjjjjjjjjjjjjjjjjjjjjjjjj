@@ -64,7 +64,8 @@ public final class LivingBuddyModel extends EntityModel<LivingEntityRenderState>
 
               body.originY = 0.0F;
 
-            body.pivotY = 0.0F;
+                    body.originY = 0.0F;
+
         }
 
         float swing = state.limbSwingAnimationProgress;
