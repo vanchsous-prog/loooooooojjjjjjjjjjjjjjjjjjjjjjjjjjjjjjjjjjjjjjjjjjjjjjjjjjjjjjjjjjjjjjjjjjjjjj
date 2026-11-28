@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "living_buddy_ai",
+  "version": "${version}",
+  "name": "Living Buddy AI",
+  "description": "Living Buddy companion mob with a custom 3D model, follow AI, chat reactions and an R menu prototype.",
+  "authors": [
+    "OpenAI"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.livingbuddy.LivingBuddyMod"
+    ],
+    "client": [
+      "com.livingbuddy.client.LivingBuddyClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
