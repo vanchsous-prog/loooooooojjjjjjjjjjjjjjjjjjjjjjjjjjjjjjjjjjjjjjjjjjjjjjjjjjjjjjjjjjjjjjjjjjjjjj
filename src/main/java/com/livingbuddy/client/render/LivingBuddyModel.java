@@ -45,7 +45,7 @@ public final class LivingBuddyModel extends EntityModel<LivingEntityRenderState>
         root.addChild("right_leg",
             ModelPartBuilder.create().uv(16, 32).cuboid(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
             ModelTransform.origin(-2.0F, 12.0F, 0.0F));
-            return TexturedModelData.of(data, 64, 64);}
+            return TexturedModelData.of(data, 64, 64);
 }
     @Override
     public void setAngles(LivingEntityRenderState state) {
