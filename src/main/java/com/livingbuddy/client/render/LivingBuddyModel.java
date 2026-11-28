@@ -27,27 +27,26 @@ public final class LivingBuddyModel extends EntityModel<LivingEntityRenderState>
         ModelData data = new ModelData();
         ModelPartData root = data.getRoot();
 
-        root.addChild("head",
-                ModelPartBuilder.create().uv(0, 0).cuboid(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F),
-                ModelTransform.pivot(0.0F, 0.0F, 0.0F));
+            root.addChild("head",
+            ModelPartBuilder.create().uv(0, 0).cuboid(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F),
+            ModelTransform.origin(0.0F, 0.0F, 0.0F));
         root.addChild("body",
-                ModelPartBuilder.create().uv(0, 16).cuboid(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F),
-                ModelTransform.pivot(0.0F, 0.0F, 0.0F));
+            ModelPartBuilder.create().uv(0, 16).cuboid(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F),
+            ModelTransform.origin(0.0F, 0.0F, 0.0F));
         root.addChild("left_arm",
-                ModelPartBuilder.create().uv(24, 16).cuboid(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F),
-                ModelTransform.pivot(5.0F, 2.0F, 0.0F));
+            ModelPartBuilder.create().uv(24, 16).cuboid(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F),
+            ModelTransform.origin(5.0F, 2.0F, 0.0F));
         root.addChild("right_arm",
-                ModelPartBuilder.create().uv(40, 16).cuboid(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F),
-                ModelTransform.pivot(-5.0F, 2.0F, 0.0F));
+            ModelPartBuilder.create().uv(40, 16).cuboid(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F),
+            ModelTransform.origin(-5.0F, 2.0F, 0.0F));
         root.addChild("left_leg",
-                ModelPartBuilder.create().uv(0, 32).cuboid(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
-                ModelTransform.pivot(2.0F, 12.0F, 0.0F));
+            ModelPartBuilder.create().uv(0, 32).cuboid(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
+            ModelTransform.origin(2.0F, 12.0F, 0.0F));
         root.addChild("right_leg",
-                ModelPartBuilder.create().uv(16, 32).cuboid(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
-                ModelTransform.pivot(-2.0F, 12.0F, 0.0F));
-        return TexturedModelData.of(data, 64, 64);
-    }
-
+            ModelPartBuilder.create().uv(16, 32).cuboid(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
+            ModelTransform.origin(-2.0F, 12.0F, 0.0F));
+            return TexturedModelData.of(data, 64, 64);}
+}
     @Override
     public void setAngles(LivingEntityRenderState state) {
         super.setAngles(state);
