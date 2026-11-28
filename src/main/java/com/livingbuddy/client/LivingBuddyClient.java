@@ -198,7 +198,8 @@ public final class LivingBuddyClient implements ClientModInitializer {
     private static int countPlayerPickaxes(MinecraftClient client) {
         int count = 0;
         for (int i = 0; i < client.player.getInventory().size(); i++) {
-            if (client.player.getInventory().getStack(i).getItem() instanceof net.minecraft.item.PickaxeItem) count++;
+            if (client.player.getInventory().getStack(i).isIn(net.minecraft.registry.tag.ItemTags.PICKAXES)) count++;
+
         }
         return count;
     }
